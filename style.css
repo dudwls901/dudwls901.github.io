@@ -1,0 +1,38 @@
+/* ongveloper 허브 페이지 스타일. 외부 글꼴·스크립트·이미지 주소 없음. 기기 밝기 설정을 따른다. */
+:root {
+  color-scheme: light dark;
+  --font: -apple-system, "SF Pro Display", "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+  --base: #FAF3EE; --g: rgba(255,255,255,.6); --gl: rgba(255,255,255,.85); --line: rgba(30,30,40,.14);
+  --ink: #1D1D1F; --ink2: rgba(29,29,31,.78); --ink3: rgba(29,29,31,.62);
+  --acc: #F2531F; --acc-rgb: 242,83,31; --acc-text: #B93508; --sh: 0 10px 34px rgba(60,40,30,.10);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --base: #0C0D11; --g: rgba(255,255,255,.075); --gl: rgba(255,255,255,.16); --line: rgba(255,255,255,.14);
+    --ink: #F5F5F7; --ink2: rgba(245,245,247,.78); --ink3: rgba(245,245,247,.6);
+    --acc: #FF7A45; --acc-rgb: 255,122,69; --acc-text: #FF9C73; --sh: 0 18px 50px rgba(0,0,0,.45);
+  }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { min-height: 100vh; background: radial-gradient(800px 560px at 6% -10%, rgba(var(--acc-rgb), .16) 0, transparent 62%), var(--base); color: var(--ink);
+  font-family: var(--font); font-size: 17px; line-height: 1.65; -webkit-font-smoothing: antialiased; word-break: keep-all; overflow-wrap: anywhere; }
+a { color: var(--acc-text); text-underline-offset: 3px; }
+a:focus-visible { outline: 3px solid rgba(var(--acc-rgb), .5); outline-offset: 3px; border-radius: 10px; }
+.skip { position: absolute; left: -9999px; top: 8px; padding: 10px 16px; background: var(--acc); color: #fff; border-radius: 999px; }
+.skip:focus { left: 12px; }
+main { max-width: 760px; margin: 0 auto; padding: 72px 20px 40px; }
+.intro h1 { margin: 0; font-size: clamp(34px, 7vw, 52px); letter-spacing: -1px; line-height: 1.1; }
+.intro h1::before { content: ""; display: inline-block; width: .32em; height: .32em; margin-right: .3em; border-radius: 50%; background: var(--acc); vertical-align: middle; }
+.lead { margin: 12px 0 6px; font-size: 19px; color: var(--ink2); }
+.links { margin: 0 0 48px; }
+h2 { font-size: 15px; letter-spacing: .08em; color: var(--ink3); margin: 0 0 14px; }
+.services { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.card { display: flex; gap: 18px; align-items: center; padding: 20px; border-radius: 24px; text-decoration: none; color: var(--ink);
+  background: var(--g); border: 1px solid var(--gl); box-shadow: var(--sh); }
+.card:hover { border-color: rgba(var(--acc-rgb), .5); }
+.card img { flex: none; width: 64px; height: 64px; border-radius: 16px; }
+.text { display: grid; gap: 2px; }
+.text strong { font-size: 20px; }
+.text span { color: var(--ink2); }
+.foot { max-width: 760px; margin: 0 auto; padding: 8px 20px 40px; color: var(--ink3); font-size: 14px; }
